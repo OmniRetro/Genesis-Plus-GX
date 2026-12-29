@@ -202,7 +202,8 @@ void cd_cart_init(void)
     memset(scd.cartridge.area, 0x00, sizeof(scd.cartridge.area));
 
     /* backup RAM size mask */
-    scd.cartridge.mask = (1 << (scd.cartridge.id + 13)) - 1;
+    /* OmniRetro: the ID of a disabled cartridge is 0xff, a shift too wide for C, which made the core crash */
+    scd.cartridge.mask = (1 << ((scd.cartridge.id + 13) & 31)) - 1;
 
     /* enable RAM cartridge write access */
     scd.cartridge.prot = 1;
